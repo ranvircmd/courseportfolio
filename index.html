@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Platform | Premium Learning Experience</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ============================================ -->
+    <!-- LOADING SCREEN                               -->
+    <!-- ============================================ -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p class="loader-text">Loading courses...</p>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MAIN APPLICATION                             -->
+    <!-- ============================================ -->
+    <div id="app" class="app hidden">
+        
+        <!-- Background Effects -->
+        <div class="bg-effects">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="noise-overlay"></div>
+        </div>
+
+        <!-- Header Navigation -->
+        <header class="header">
+            <nav class="breadcrumb" id="breadcrumb">
+                <button class="breadcrumb-item active" data-view="home" id="breadcrumb-home">
+                    <span class="breadcrumb-icon">🏠</span>
+                    <span>Courses</span>
+                </button>
+                <span class="breadcrumb-separator hidden" id="sep-1">›</span>
+                <button class="breadcrumb-item hidden" data-view="course" id="breadcrumb-course">
+                    <span class="breadcrumb-icon">📚</span>
+                    <span id="breadcrumb-course-title">Course</span>
+                </button>
+                <span class="breadcrumb-separator hidden" id="sep-2">›</span>
+                <button class="breadcrumb-item hidden" data-view="module" id="breadcrumb-module">
+                    <span class="breadcrumb-icon">📖</span>
+                    <span id="breadcrumb-module-title">Module</span>
+                </button>
+            </nav>
+
+            <div class="header-right">
+                <!-- Theme Toggle -->
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <span class="theme-icon-dark">🌙</span>
+                    <span class="theme-icon-light">☀️</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- LEFT PANEL: Details -->
+            <aside class="panel panel-left" id="panel-left">
+                <div class="panel-glass">
+                    <div class="panel-content" id="details-content">
+                        
+                        <!-- Skeleton Loading State -->
+                        <div class="skeleton-container" id="skeleton-left">
+                            <div class="skeleton skeleton-tag"></div>
+                            <div class="skeleton skeleton-title"></div>
+                            <div class="skeleton skeleton-text"></div>
+                            <div class="skeleton skeleton-text short"></div>
+                            <div class="skeleton skeleton-stats"></div>
+                            <div class="skeleton skeleton-btn"></div>
+                        </div>
+
+                        <!-- Actual Content -->
+                        <div class="details-actual hidden" id="details-actual">
+                            <div class="detail-badge" id="detail-badge">
+                                <span class="badge-icon">✨</span>
+                                <span class="badge-text">Featured Course</span>
+                            </div>
+                            
+                            <h1 class="detail-title" id="detail-title">Select a Course</h1>
+                            
+                            <p class="detail-description" id="detail-description">
+                                Explore our premium collection of courses.
+                            </p>
+
+                            <div class="detail-meta" id="detail-meta">
+                                <div class="meta-item">
+                                    <span class="meta-icon">📚</span>
+                                    <span class="meta-value" id="meta-modules">--</span>
+                                    <span class="meta-label">Modules</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-icon">🎬</span>
+                                    <span class="meta-value" id="meta-lessons">--</span>
+                                    <span class="meta-label">Lessons</span>
+                                </div>
+                                <div class="meta-item">
+                                    <span class="meta-icon">⏱️</span>
+                                    <span class="meta-value" id="meta-duration">--</span>
+                                    <span class="meta-label">Duration</span>
+                                </div>
+                            </div>
+
+                            <!-- Price Display -->
+                            <div class="detail-price" id="detail-price-container">
+                                <div class="price-wrapper">
+                                    <span class="price-value" id="detail-price">FREE</span>
+                                    <span class="price-tag" id="price-tag">FREE</span>
+                                </div>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="detail-actions" id="detail-actions">
+                                <button class="btn-cta" id="cta-button">
+                                    <span class="btn-text">Explore Course</span>
+                                    <span class="btn-icon">→</span>
+                                </button>
+                            </div>
+
+                            <!-- Payment Section (for paid courses) -->
+                            <div class="payment-section hidden" id="payment-section">
+                                <div class="payment-divider">
+                                    <span>Secure Checkout</span>
+                                </div>
+                                <div class="payment-methods">
+                                    <button class="payment-btn" id="pay-razorpay">
+                                        <span class="payment-icon">💳</span>
+                                        <span>Pay Now</span>
+                                    </button>
+                                </div>
+                                <p class="payment-secure">
+                                    <span>🔒</span> 256-bit SSL Encrypted
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CENTER: Floating Thumbnail & Video Player -->
+            <section class="panel panel-center" id="panel-center">
+                
+                <!-- Large Floating Thumbnail -->
+                <div class="floating-thumbnail-container" id="thumbnail-container">
+                    <div class="floating-thumbnail" id="floating-thumbnail">
+                        <img src="" alt="Course Thumbnail" id="center-thumbnail-img" crossorigin="anonymous">
+                        <div class="thumbnail-overlay">
+                            <button class="play-overlay-btn hidden" id="play-overlay-btn">
+                                <span>▶</span>
+                            </button>
+                        </div>
+                        <div class="thumbnail-glow"></div>
+                    </div>
+                    
+                    <!-- Floating Badges -->
+                    <div class="floating-badge badge-top-left" id="float-badge-1">
+                        <span>🔥</span> <span id="badge-text-1">Trending</span>
+                    </div>
+                    <div class="floating-badge badge-top-right" id="float-badge-2">
+                        <span>⭐</span> <span id="badge-text-2">Popular</span>
+                    </div>
+                </div>
+
+                <!-- Video Player Container (hidden until lesson view) -->
+                <div class="video-container hidden" id="video-container">
+                    <div class="video-wrapper">
+                        <div class="video-close-btn" id="video-close-btn">✕</div>
+                        <iframe 
+                            id="video-iframe"
+                            src="" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                    <div class="video-info">
+                        <h3 class="video-title" id="video-title">Lesson Title</h3>
+                        <button class="btn-fullscreen" id="btn-fullscreen">
+                            <span>⛶</span> Fullscreen
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scroll Instruction -->
+                <div class="center-instruction" id="center-instruction">
+                    <p>Use wheel or drag to navigate</p>
+                    <div class="scroll-indicator">
+                        <div class="scroll-dot"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: Circular Wheel Selector -->
+            <aside class="panel panel-right" id="panel-right">
+                <div class="wheel-container" id="wheel-container">
+                    
+                    <!-- Wheel Title -->
+                    <div class="wheel-header">
+                        <h3 class="wheel-title" id="wheel-title">All Courses</h3>
+                        <span class="wheel-count" id="wheel-count">0 items</span>
+                    </div>
+
+                    <!-- Circular Wheel -->
+                    <div class="wheel-wrapper" id="wheel-wrapper">
+                        <div class="wheel" id="wheel">
+                            <!-- Wheel items generated dynamically -->
+                        </div>
+                        <div class="wheel-center-indicator">
+                            <div class="indicator-ring"></div>
+                        </div>
+                    </div>
+
+                    <!-- Wheel Navigation -->
+                    <div class="wheel-nav">
+                        <button class="wheel-nav-btn" id="wheel-prev" aria-label="Previous">
+                            <span>‹</span>
+                        </button>
+                        <div class="wheel-dots" id="wheel-dots"></div>
+                        <button class="wheel-nav-btn" id="wheel-next" aria-label="Next">
+                            <span>›</span>
+                        </button>
+                    </div>
+
+                    <!-- Skeleton for wheel -->
+                    <div class="wheel-skeleton" id="wheel-skeleton">
+                        <div class="wheel-skeleton-item"></div>
+                        <div class="wheel-skeleton-item"></div>
+                        <div class="wheel-skeleton-item"></div>
+                        <div class="wheel-skeleton-item"></div>
+                        <div class="wheel-skeleton-item"></div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Toast Notifications -->
+        <div class="toast-container" id="toast-container"></div>
+
+        <!-- Modal Overlay -->
+        <div class="modal-overlay hidden" id="modal-overlay">
+            <div class="modal" id="modal">
+                <button class="modal-close" id="modal-close">×</button>
+                <div class="modal-content" id="modal-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ERROR STATE                                  -->
+    <!-- ============================================ -->
+    <div class="error-state hidden" id="error-state">
+        <div class="error-content">
+            <div class="error-icon">⚠️</div>
+            <h2>Oops! Something went wrong</h2>
+            <p id="error-message">Unable to load course data.</p>
+            <button class="btn-cta" id="retry-btn">
+                <span class="btn-text">Retry</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="wheel.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
